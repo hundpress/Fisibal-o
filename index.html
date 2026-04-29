@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title id="page-title">Fisibalão | Fisioterapia e Reabilitação em Braga</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav id="nav">
+    <a href="#" class="flex items-center">
+      <img src="img/logo.png" alt="Fisibalão Logo" class="h-8 md:h-10 w-auto">
+    </a>
+    <ul class="nav-links hidden md:flex" id="nav-list"></ul>
+    <div class="flex items-center justify-end gap-3">
+      <div class="relative hidden md:block" id="lang-container">
+        <button id="lang-btn" class="flex items-center gap-2 rounded-full border border-blue-100 bg-white px-3 py-1.5 f-xs font-semibold text-blue-800 hover:bg-blue-50 transition-all uppercase">
+          <span id="active-flag">🇵🇹</span> <span id="active-lang">PT</span> <i data-lucide="chevron-down" class="h-3 w-3"></i>
+        </button>
+        <div id="lang-menu" class="hidden absolute right-0 mt-2 w-40 rounded-xl overflow-hidden bg-white shadow-xl border border-blue-50 animate-fade-in z-50"></div>
+      </div>
+      <a href="tel:253265713" class="cta-button hidden md:inline-flex gap-2" id="cta-nav">
+        <i data-lucide="phone" class="w-3.5 h-3.5"></i> <span id="cta-nav-text">Ligar</span>
+      </a>
+      <button id="mobile-menu-btn" class="md:hidden p-2 text-blue-900 hover:text-blue-500 transition-colors"><i data-lucide="menu" class="w-6 h-6"></i></button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu">
+    <ul class="flex flex-col items-start gap-5 w-full" id="mobile-nav-list"></ul>
+    <div class="w-full h-px bg-blue-50"></div>
+    <div class="flex gap-6 w-full justify-start">
+      <button onclick="updateLanguage('pt'); closeMobileMenu();" class="f-xs font-bold uppercase text-blue-900/50 hover:text-blue-950 transition-colors">🇵🇹 PT</button>
+      <button onclick="updateLanguage('en'); closeMobileMenu();" class="f-xs font-bold uppercase text-blue-900/50 hover:text-blue-950 transition-colors">🇬🇧 EN</button>
+    </div>
+  </div>
+
+  <section id="hero">
+    <div class="max-w-4xl w-full flex flex-col items-center gap-6 relative z-10 px-4 md:px-0">
+      <div class="reveal px-4 py-1.5 border border-blue-200 rounded-full f-xs font-bold uppercase tracking-widest text-blue-700 bg-white/80 backdrop-blur-sm shadow-sm" id="hero-tag"></div>
+      <h1 class="f-display text-blue-950 reveal w-full">
+        <span id="hero-static"></span><br>
+        <span class="title-wrapper italic" id="title-rotator"></span>
+      </h1>
+      <p class="text-blue-900/60 f-lg max-w-2xl font-normal reveal mt-4" id="hero-sub"></p>
+      <div class="reveal mt-6 w-full sm:w-auto">
+        <a href="#contacts" class="bg-[var(--primary)] text-white px-10 py-4 w-full sm:w-auto rounded-full font-bold f-base hover:bg-[var(--secondary)] transition-all flex items-center justify-center gap-3 shadow-lg shadow-blue-600/20">
+          <span id="hero-cta-text"></span> <i data-lucide="arrow-down" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="!pt-0">
+    <div class="max-w-[800px] w-full mx-auto flex flex-col items-center reveal">
+      <img class="w-full aspect-[16/9] md:aspect-[21/9] object-cover rounded-[24px] shadow-xl mb-10" id="about-img" src="img/foto.jpg" alt="Sobre a Clínica">
+      <h2 class="overline-text mb-4" id="about-mini"></h2>
+      <h3 class="f-xl font-bold text-blue-950 mb-6 leading-tight" id="about-intro"></h3>
+      <div id="about-desc" class="text-blue-900/60 space-y-4 f-base font-normal"></div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="max-w-[1100px] w-full mx-auto text-center">
+      <div class="mb-10 reveal">
+        <h2 class="overline-text mb-3" id="services-overline"></h2>
+        <h3 class="f-display text-blue-950" id="services-title"></h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="services-grid"></div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="max-w-4xl mx-auto text-center reveal w-full">
+      <h2 class="f-display text-blue-950 mb-4" id="contact-title"></h2>
+      <p class="f-lg text-blue-900/60 font-normal mb-10" id="contact-sub"></p>
+      <div id="contact-pills" class="flex flex-col sm:flex-row justify-center gap-4 mb-12 w-full"></div>
+      <div class="bg-white/80 backdrop-blur-md border border-blue-100 rounded-[24px] p-6 md:p-10 shadow-xl max-w-lg mx-auto w-full text-left">
+        <h3 class="f-lg font-bold text-blue-950 mb-6 text-center flex items-center justify-center gap-2">
+          <i data-lucide="clock" class="w-5 h-5 text-[var(--secondary)]"></i>
+          <span id="hours-title"></span>
+        </h3>
+        <div id="hours-box" class="flex flex-col"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-[#002D59] text-white py-12 px-8 rounded-t-[40px] mt-10">
+    <div class="max-w-[1100px] mx-auto text-center flex flex-col items-center">
+      <p class="f-xs text-blue-300 font-medium" id="footer-copy"></p>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="script.js"></script>
+</body>
+</html>
